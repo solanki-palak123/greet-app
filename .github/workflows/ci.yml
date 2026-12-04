@@ -8,3 +8,15 @@ on:
 jobs:
   test_job:
     uses: ./.github/workflows/reusable-test.yml
+
+  lint_job:
+    uses: ./.github/workflows/reusable-lint.yml
+
+  security_job:
+    uses: ./.github/workflows/reusable-security.yml
+
+  build_job:
+    uses: ./.github/workflows/reusable-build.yml
+
+  publish_job:
+    uses: ./.github/workflows/reusable-publish.yml
