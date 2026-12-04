@@ -5,6 +5,10 @@ on:
    branches:
      - main
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   test_job:
     uses: ./.github/workflows/reusable-test.yml
@@ -16,7 +20,10 @@ jobs:
     uses: ./.github/workflows/reusable-security.yml
 
   build_job:
+    needs: [test_job, lint_job, security_job]
     uses: ./.github/workflows/reusable-build.yml
 
   publish_job:
+    needs: build_job
     uses: ./.github/workflows/reusable-publish.yml
+    secrets: inherit
