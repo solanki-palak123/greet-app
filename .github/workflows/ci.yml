@@ -1,0 +1,10 @@
+name: Greetapp_flask
+
+on:
+ push:
+   branches:
+     - main
+
+jobs:
+  test_job:
+    uses: ./.github/workflows/reusable-test.yml
