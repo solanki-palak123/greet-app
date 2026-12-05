@@ -23,7 +23,7 @@ jobs:
               --document-name "AWS-RunShellScript" \
               --targets "Key=tag:Name,Values=pree-Nginx-Server" \
               --parameters 'commands=[
-                "aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stding 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com",
+                "aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com",
                 "docker pull 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image-v2",
                 "docker stop greet-container || true",
                 "docker rm greet-container || true",
