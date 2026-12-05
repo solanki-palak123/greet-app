@@ -21,7 +21,7 @@ jobs:
 
 
      - name: Login to amazon ECR
-     - uses: aws-actions/amazon-ecr-login@v2
+       uses: aws-actions/amazon-ecr-login@v2
 
      - name: build image
        run: docker build -t 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image:v2 .
