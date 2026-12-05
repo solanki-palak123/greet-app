@@ -24,8 +24,8 @@ jobs:
        uses: aws-actions/amazon-ecr-login@v2
 
      - name: build image
-       run: docker build -t 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image:v2 .
+       run: docker build -t 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image-v2 .
 
 
      - name: publish
-       run: docker push 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image:v2
+       run: docker push 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image-v2
