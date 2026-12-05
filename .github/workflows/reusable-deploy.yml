@@ -1,0 +1,31 @@
+name: reusable deploy
+
+on:
+ workflow_call:
+
+
+jobs:
+  deploy:
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v5
+
+       - name: Configure AWS Credentials
+         uses: aws-actions/configure-aws-credentials@v6.3.1
+         with:
+           aws-accsess-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+           aws-seceret-key-id: ${{ secrets.AWS_SECRET_KEY_ID }}
+           aws-region: ${{ secrets.AWS_REGION }}
+
+       - name: Deploy ECR Image to EC2 via SSM
+         run: |
+           aws ssm send-command \
+              --document-name "AWS-RunShellScript" \
+              --targets "Key=tag:Name,Values=greet-app-server" \
+              --parameters 'commands=[
+                "aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stding 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com",
+                "docker pull 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image-v2",
+                "docker stop greet-container || true",
+                "docker rm greet-container || true",
+                "docker run -d --name greet-container -p 80:5000 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image-v2"
+              ]'

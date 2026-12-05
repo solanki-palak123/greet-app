@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   test_job:
@@ -26,4 +25,9 @@ jobs:
   publish_job:
     needs: build_job
     uses: ./.github/workflows/reusable-publish.yml
+    secrets: inherit
+
+  deploy_job:
+    needs: publish_job
+    uses: ./.github/workflows/reusable-deploy.yml
     secrets: inherit
