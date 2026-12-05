@@ -27,5 +27,5 @@ jobs:
                 "docker pull 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image-v2",
                 "docker stop greet-container || true",
                 "docker rm greet-container || true",
-                "docker run -d --name greet-container -p 80:5000 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image-v2"
+                "docker run -d --name greet-container -p 8081:5000 651147260355.dkr.ecr.ap-southeast-2.amazonaws.com/devops-practice:greet-image-v2"
               ]'

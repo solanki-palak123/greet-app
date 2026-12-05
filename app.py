@@ -3,7 +3,7 @@ from flask import Flask, flash, render_template, request
 app = Flask(__name__)
 app.secret_key = "manbearpig_MUDMAN888"
 
-@app.route("/hello")
+@app.route("/")
 def index():
 	flash("what's your name?")
 	return render_template("index.html")
